@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package com.sport.dashboard.grpc;
+
+option java_package = "com.sport.dashboard.grpc.proto";
+option java_multiple_files = true;
+
+service DashboardService {
+  rpc GetDashboard (DashboardRequest) returns (DashboardResponse);
+  rpc PublishEvent (SportEventMessage) returns (PublishEventResponse);
+}
+
+enum MatchStatusProto {
+  MATCH_STATUS_UNSPECIFIED = 0;
+  SCHEDULED = 1;
+  LIVE = 2;
+  FINISHED = 3;
+}
+
+message DashboardRequest {
+  string sport = 1;
+}
+
+message SportEventMessage {
+  string sport = 1;
+  string match_id = 2;
+  string home_team = 3;
+  string away_team = 4;
+  int32 home_score = 5;
+  int32 away_score = 6;
+  MatchStatusProto status = 7;
+  string timestamp = 8; // ISO-8601 (ex: "2026-12-27T19:00:00Z")
+}
+
+message StandingMessage {
+  string team = 1;
+  int32 played = 2;
+  int32 wins = 3;
+  int32 draws = 4;
+  int32 losses = 5;
+  int32 scored = 6;
+  int32 conceded = 7;
+  int32 points = 8;
+}
+
+message DashboardResponse {
+  string sport = 1;
+  int32 total_matches = 2;
+  int32 live_matches = 3;
+  int32 finished_matches = 4;
+  repeated SportEventMessage matches = 5;
+  int32 total_score = 6;
+  repeated StandingMessage standings = 7;
+}
+
+message PublishEventResponse {
+  bool accepted = 1;
+}
